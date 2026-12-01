@@ -69,6 +69,7 @@
   .qtab.active{background:var(--gold); color:#14171a;}
   .addOT{background:var(--panel-2); border-radius:9px; padding:13px 16px; font-size:15px; color:var(--ink-dim); font-weight:600;}
   .spacer{flex:1;}
+  .topbtn{background:var(--panel-2); border:1px solid var(--line); border-radius:9px; padding:13px 18px; font-weight:700; font-size:15px; color:var(--ink-dim);}
   #undoBtn{background:var(--panel-2); border:1px solid var(--line); border-radius:9px; padding:13px 22px; font-weight:700; font-size:16px;}
   #undoBtn:disabled{opacity:.35;}
   #newGameBtn{background:transparent; color:var(--ink-dim); font-size:12px; text-decoration:underline; padding:8px;}
@@ -77,30 +78,39 @@
   .side{flex:1; display:flex; flex-direction:column; min-width:0; min-height:0; padding:8px 10px;}
   .side.home{background:linear-gradient(180deg,var(--home-dim),var(--bg) 25%);}
   .side.away{background:linear-gradient(180deg,var(--away-dim),var(--bg) 25%);}
-  .side-head{display:flex; align-items:center; gap:12px; margin-bottom:8px; flex-shrink:0;}
-  .tname{font-family:'Oswald',sans-serif; font-weight:600; font-size:24px; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
-  .new5btn{background:var(--panel-2); border:1px solid var(--gold); color:var(--gold); border-radius:8px; padding:9px 14px; font-weight:700; font-size:14px; letter-spacing:.5px; flex-shrink:0;}
-  .new5btn:active{background:var(--gold); color:#14171a;}
-  .foulmeter{margin-left:auto; display:flex; align-items:center; gap:10px; font-size:12px; color:var(--ink-dim); text-transform:uppercase; letter-spacing:.8px; flex-shrink:0;}
+  .side-head{display:flex; align-items:center; gap:8px; margin-bottom:8px; flex-shrink:0;}
+  .tname{font-family:'Oswald',sans-serif; font-weight:600; font-size:24px; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; flex:0 1 auto;}
+  .oncount{font-size:11px; font-weight:700; letter-spacing:.5px; padding:5px 8px; border-radius:6px; flex-shrink:0; white-space:nowrap;}
+  .oncount.over{background:var(--gold); color:#14171a;}
+  .oncount.under{background:var(--danger); color:#fff;}
+  .techbtn{background:var(--panel-2); border:1px solid var(--danger); color:#ff8a7a; border-radius:8px; padding:9px 13px; font-weight:700; font-size:14px; letter-spacing:.5px; flex-shrink:0;}
+  .techbtn:active{background:var(--danger); color:#fff;}
+  .coachpill{font-size:11px; font-weight:700; letter-spacing:.4px; padding:5px 8px; border-radius:6px; background:var(--panel-2); border:1px solid var(--gold); color:var(--gold); flex-shrink:0; white-space:nowrap;}
+  .coachpill.ej{background:var(--danger); border-color:var(--danger); color:#fff;}
+  .foulmeter{margin-left:auto; display:flex; align-items:center; gap:8px; font-size:11px; color:var(--ink-dim); text-transform:uppercase; letter-spacing:.7px; flex-shrink:0;}
   .foulmeter .fnum{font-family:'Oswald',sans-serif; font-weight:700; font-size:34px; color:var(--ink); line-height:1; letter-spacing:0;}
   .foulmeter .fnum.warn{color:var(--gold);}
   .foulmeter .fnum.bonus{color:var(--danger);}
-  .foulmeter .bonuspill{background:var(--danger); color:#fff; font-weight:700; padding:5px 10px; border-radius:6px; font-size:12px; letter-spacing:.4px;}
+  .foulmeter .bonuspill{background:var(--danger); color:#fff; font-weight:700; padding:5px 9px; border-radius:6px; font-size:12px; letter-spacing:.4px;}
 
-  .oncourt{flex:1; min-height:0; display:flex; flex-direction:column; gap:6px; margin-bottom:8px;}
-  .crow{position:relative; flex:1 1 0; min-height:48px; display:flex; align-items:center; gap:10px; background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:0 8px 0 12px;}
+  .oncourt{flex:1; min-height:0; display:flex; flex-direction:column; gap:var(--gap);
+    --cn:clamp(30px,6.2vh,54px); --cname:clamp(19px,3.5vh,30px); --cf:clamp(28px,5vh,44px); --bf:clamp(24px,4vh,34px); --rowmin:48px; --gap:6px; --btnm:7px; --lbl:block;}
+  .oncourt[data-n="6"], .oncourt[data-n="7"]{--cn:clamp(24px,4.8vh,40px); --cname:clamp(16px,2.9vh,24px); --cf:clamp(22px,4vh,32px); --bf:clamp(18px,3.2vh,26px); --rowmin:40px; --gap:5px; --btnm:5px;}
+  .oncourt[data-n="8"], .oncourt[data-n="9"], .oncourt[data-n="10"]{--cn:clamp(20px,3.8vh,30px); --cname:clamp(14px,2.4vh,19px); --cf:clamp(18px,3.1vh,24px); --bf:clamp(15px,2.6vh,20px); --rowmin:30px; --gap:4px; --btnm:3px; --lbl:none;}
+  .crow{flex:1 1 0; min-height:var(--rowmin); display:flex; align-items:center; gap:10px; background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:0 8px 0 12px;}
   .crow.fouled-out{opacity:.6;}
-  .cnum{font-family:'Oswald',sans-serif; font-size:clamp(30px,6.2vh,54px); font-weight:700; line-height:1; min-width:1.5em; text-align:center;}
-  .cname{flex:1; min-width:0; font-size:clamp(19px,3.5vh,30px); font-weight:700; line-height:1.05; overflow-wrap:anywhere;}
-  .cfouls{text-align:center; line-height:1; min-width:58px;}
-  .cfouls small{display:block; font-size:10px; letter-spacing:1px; color:var(--ink-dim); margin-bottom:2px;}
-  .cfouls b{font-family:'Oswald',sans-serif; font-size:clamp(28px,5vh,44px); font-weight:700;}
+  .cnum{font-family:'Oswald',sans-serif; font-size:var(--cn); font-weight:700; line-height:1; min-width:1.5em; text-align:center;}
+  .cname{flex:1; min-width:0; font-size:var(--cname); font-weight:700; line-height:1.05; overflow-wrap:anywhere;}
+  .tbadge{display:inline-block; vertical-align:middle; margin-left:6px; background:var(--danger); color:#fff; font-family:'Inter',sans-serif; font-size:11px; font-weight:700; padding:2px 6px; border-radius:7px; letter-spacing:.3px;}
+  .cfouls{text-align:center; line-height:1; min-width:54px;}
+  .cfouls small{display:var(--lbl); font-size:10px; letter-spacing:1px; color:var(--ink-dim); margin-bottom:2px;}
+  .cfouls b{font-family:'Oswald',sans-serif; font-size:var(--cf); font-weight:700;}
   .cfouls.warn b{color:var(--gold);}
   .cfouls.out b{color:var(--danger);}
-  .foulbtn{align-self:stretch; margin:7px 0; width:clamp(110px,24%,160px); border-radius:10px; background:var(--panel-2); color:var(--gold); font-family:'Oswald',sans-serif; font-weight:700; font-size:clamp(24px,4vh,34px); letter-spacing:1px;}
+  .foulbtn{align-self:stretch; margin:var(--btnm) 0; width:clamp(100px,21%,150px); border-radius:10px; background:var(--panel-2); color:var(--gold); font-family:'Oswald',sans-serif; font-weight:700; font-size:var(--bf); letter-spacing:1px;}
   .foulbtn:active{background:var(--gold); color:#14171a;}
-  .subover{position:absolute; inset:0; border-radius:12px; background:rgba(20,23,26,.78); box-shadow:0 0 0 3px var(--gold) inset; display:flex; align-items:center; justify-content:center; color:var(--gold); font-family:'Oswald',sans-serif; font-weight:700; font-size:clamp(22px,3.8vh,32px); letter-spacing:.6px;}
-  .subover:active{background:var(--gold); color:#14171a;}
+  .offbtn{align-self:stretch; margin:var(--btnm) 0; width:clamp(58px,10%,80px); border-radius:10px; background:transparent; border:1px solid var(--line); color:var(--ink-dim); font-weight:700; font-size:clamp(13px,2vh,16px); letter-spacing:.5px;}
+  .offbtn:active{background:var(--ink-dim); color:#14171a;}
 
   .bench-label{font-size:11px; text-transform:uppercase; letter-spacing:1px; color:var(--ink-dim); margin:0 0 4px; flex-shrink:0;}
   .bench{flex:0 0 auto; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); grid-auto-rows:46px; align-content:start; min-height:calc(var(--benchrows,1) * 46px + 1px); border-top:1px solid var(--line); border-left:1px solid var(--line);}
@@ -109,19 +119,16 @@
   .bname{flex:1; min-width:0; font-size:15px; font-weight:600; line-height:1.05; overflow-wrap:anywhere;}
   .bfoul{background:var(--gold); color:#14171a; font-size:12px; font-weight:700; padding:2px 7px; border-radius:9px; flex-shrink:0;}
   .bfoul.out{background:var(--danger); color:#fff;}
-  .subbtn{flex-shrink:0; width:72px; height:34px; border-radius:7px; background:var(--home); color:#fff; font-weight:700; font-size:14px; letter-spacing:.3px;}
+  .subbtn{flex-shrink:0; width:72px; height:34px; border-radius:7px; background:var(--home); color:#fff; font-weight:700; font-size:15px; letter-spacing:.3px;}
   .subbtn:active{filter:brightness(1.25);}
-  .bcell.picked{background:rgba(227,172,61,.16);}
-  .bcell.picked .subbtn{background:var(--gold); color:#14171a;}
   .bcell.foulout .bnum, .bcell.foulout .bname{color:var(--danger);}
   .bcell.foulout .subbtn{background:var(--panel-2); color:var(--danger); border:1px solid var(--danger); opacity:.7;}
 
   /* ---------- MODALS ---------- */
   .modal{position:fixed; inset:0; background:rgba(0,0,0,.74); display:none; align-items:center; justify-content:center; z-index:50; padding:20px;}
-  .mbox{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:20px; width:min(460px,100%);}
+  .mbox{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:20px; width:min(460px,100%); max-height:100%; overflow-y:auto;}
   .mbox.wide{width:min(980px,100%);}
   .mtitle{font-family:'Oswald',sans-serif; font-size:24px; font-weight:600; margin-bottom:14px; display:flex; align-items:baseline; justify-content:space-between;}
-  .mtitle .cnt{font-size:20px; color:var(--gold);}
   .mfield{display:flex; gap:10px; margin-bottom:16px;}
   .mfield input{background:var(--panel-2); border:1px solid var(--line); border-radius:8px; color:var(--ink); font-size:20px; padding:12px; min-width:0;}
   .mfield .mnum{width:90px; text-align:center; font-weight:700;}
@@ -129,21 +136,29 @@
   .mactions{display:flex; justify-content:flex-end; gap:10px; margin-top:16px;}
   .mactions button{border-radius:9px; padding:14px 26px; font-size:16px; font-weight:700; background:var(--panel-2); border:1px solid var(--line);}
   .mactions .go{background:var(--good); border-color:var(--good); color:#fff;}
-  .mactions .go:disabled{background:#3a3f44; border-color:#3a3f44; color:var(--ink-dim);}
-  .n5grid{display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:8px;}
-  .n5tile{position:relative; height:84px; border-radius:10px; background:var(--panel-2); border:1px solid var(--line); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; padding:4px;}
-  .n5tile .tn{font-family:'Oswald',sans-serif; font-size:30px; font-weight:700; line-height:1;}
-  .n5tile .tnm{font-size:12px; font-weight:600; color:var(--ink-dim); line-height:1.05; text-align:center; overflow-wrap:anywhere;}
-  .n5tile .ton{position:absolute; top:4px; left:6px; font-size:10px; font-weight:700; color:var(--good); letter-spacing:.5px;}
-  .n5tile .tf{position:absolute; top:4px; right:6px; font-size:11px; font-weight:700; background:var(--gold); color:#14171a; padding:1px 6px; border-radius:8px;}
-  .n5tile.sel.home{background:var(--home); border-color:var(--home);}
-  .n5tile.sel.away{background:var(--away); border-color:var(--away);}
-  .n5tile.sel .tnm{color:#fff;}
-  .n5tile.dis{opacity:.4;}
-  .n5tile.dis .tn, .n5tile.dis .tnm{color:var(--danger);}
-  .n5tile.dis .tf{background:var(--danger); color:#fff;}
+  .tilegrid{display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:8px;}
+  .tile{position:relative; height:84px; border-radius:10px; background:var(--panel-2); border:1px solid var(--line); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; padding:4px;}
+  .tile:active{background:var(--danger); border-color:var(--danger);}
+  .tile .tn{font-family:'Oswald',sans-serif; font-size:30px; font-weight:700; line-height:1;}
+  .tile .tnm{font-size:12px; font-weight:600; color:var(--ink-dim); line-height:1.05; text-align:center; overflow-wrap:anywhere;}
+  .tile:active .tnm{color:#fff;}
+  .tile .tt{position:absolute; top:4px; left:6px; font-size:11px; font-weight:700; background:var(--danger); color:#fff; padding:1px 6px; border-radius:8px;}
+  .tile .tf{position:absolute; top:4px; right:6px; font-size:11px; font-weight:700; background:var(--gold); color:#14171a; padding:1px 6px; border-radius:8px;}
+  .tile.special{border-color:var(--gold);}
+  .tile.special .tn{color:var(--gold); font-size:24px;}
+  .ecols{display:flex; gap:16px;}
+  .ecol{flex:1; min-width:0; background:var(--panel-2); border-radius:10px; padding:12px; border-top:3px solid var(--line);}
+  .ecol.home{border-top-color:var(--home);} .ecol.away{border-top-color:var(--away);}
+  .ecol h3{margin:0 0 8px; font-family:'Oswald',sans-serif; font-size:19px; font-weight:600;}
+  .elist{max-height:46vh; overflow-y:auto; display:flex; flex-direction:column; gap:5px;}
+  .erow{display:flex; align-items:center; gap:10px; background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:0 8px 0 12px; min-height:42px;}
+  .erow .en{font-family:'Oswald',sans-serif; font-weight:700; font-size:19px; min-width:32px;}
+  .erow .enm{flex:1; font-size:14px; font-weight:600; min-width:0; overflow-wrap:anywhere; line-height:1.1;}
+  .erow .eon{font-size:10px; font-weight:700; color:var(--good); letter-spacing:.5px;}
+  .erow .eib{color:var(--ink-dim); font-size:17px;}
+  .eadd{width:100%; margin-top:8px; background:transparent; border:1px dashed var(--ink-dim); border-radius:8px; padding:11px; font-weight:700; font-size:14px; color:var(--ink-dim);}
 
-  .toast{position:fixed; bottom:20px; left:50%; transform:translateX(-50%); background:var(--panel); border:1px solid var(--gold); color:var(--gold); padding:10px 20px; border-radius:22px; font-size:15px; font-weight:600; z-index:80;}
+  .toast{position:fixed; bottom:20px; left:50%; transform:translateX(-50%); background:var(--panel); border:1px solid var(--gold); color:var(--gold); padding:10px 20px; border-radius:22px; font-size:15px; font-weight:600; z-index:80; white-space:nowrap;}
 </style>
 </head>
 <body>
@@ -161,18 +176,19 @@
   </div>
 </div>
 
-<!-- ============ GAME ============ -->
+<!-- ============ GAME (Away on the left, Home on the right) ============ -->
 <div id="game">
   <div class="topbar">
     <div class="qtabs" id="qtabs"></div>
     <button class="addOT" onclick="addOT()">+ OT</button>
     <div class="spacer"></div>
+    <button class="topbtn" onclick="openRosterEditor()">Edit Rosters</button>
     <button id="undoBtn" onclick="undo()">Undo</button>
     <button id="newGameBtn" onclick="confirmNewGame()">New Game</button>
   </div>
   <div class="court">
-    <div class="side home" id="homeSide"></div>
     <div class="side away" id="awaySide"></div>
+    <div class="side home" id="homeSide"></div>
   </div>
 </div>
 
@@ -191,25 +207,26 @@ const store = {
 };
 
 const $ = id => document.getElementById(id);
-let state = null, history = [], pendingSub = null;
+let state = null, history = [];
 let setupRoster = { home: [], away: [] };
 let source = { home: null, away: null };      // label of the saved roster each side was loaded from
 let savedRosters = [];                         // [{label, roster:[{num,name}]}]
-let n5 = null;                                 // {team, sel:[playerIdx]} while the NEW 5 picker is open
-let editing = null;                            // {team, i} while the edit-player box is open
+let editing = null;                            // {team, i} while the setup edit-player box is open
 
 const numVal = x => parseInt(x,10);
 const byNum = (a,b) => (numVal(a.num)-numVal(b.num)) || String(a.num).localeCompare(String(b.num));
 const esc = s => String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+// Out of the game: 5 fouls (personal + technical) or ejected for a 2nd technical
+const isOut = p => p.fouls>=5 || (p.techs||0)>=2;
 
 function toast(msg){
   const t = document.createElement('div');
   t.className = 'toast'; t.textContent = msg;
   $('toastBox').appendChild(t);
-  setTimeout(()=>t.remove(), 2200);
+  setTimeout(()=>t.remove(), 2600);
 }
 function showModal(html){ $('modal').innerHTML = html; $('modal').style.display = 'flex'; }
-function closeModal(){ $('modal').style.display = 'none'; $('modal').innerHTML = ''; n5 = null; editing = null; }
+function closeModal(){ $('modal').style.display = 'none'; $('modal').innerHTML = ''; editing = null; }
 
 /* ---------------- SETUP ---------------- */
 function colHTML(team, title, def){
@@ -232,7 +249,8 @@ function colHTML(team, title, def){
   </div>`;
 }
 function buildSetup(){
-  $('setupCols').innerHTML = colHTML('home','Home','Home') + colHTML('away','Away','Away');
+  // Away on the left, Home on the right — matches the gym
+  $('setupCols').innerHTML = colHTML('away','Away','Away') + colHTML('home','Home','Home');
   renderSetup('home'); renderSetup('away');
 }
 
@@ -398,7 +416,7 @@ async function persistSaved(){
 }
 
 /* ---------------- GAME ---------------- */
-function freshTeam(){ return { players: [], fouls: {1:0,2:0,3:0,4:0} }; }
+function freshTeam(){ return { players: [], fouls: {1:0,2:0,3:0,4:0}, coachTechs: 0 }; }
 function startGame(){
   state = {
     quarter: 1, maxQuarter: 4,
@@ -407,9 +425,9 @@ function startGame(){
     home: freshTeam(), away: freshTeam()
   };
   ['home','away'].forEach(t=>{
-    state[t].players = setupRoster[t].map(p=>({num:p.num, name:p.name, fouls:0, onCourt:p.starter}));
+    state[t].players = setupRoster[t].map(p=>({num:p.num, name:p.name, fouls:0, techs:0, onCourt:p.starter}));
   });
-  history = []; pendingSub = null;
+  history = [];
   showGame();
 }
 function showGame(){
@@ -421,13 +439,12 @@ function persistGame(){
   try{ store.set('pa-game', state ? JSON.stringify({state, history}) : 'none'); }catch(e){}
 }
 function snapshot(){
-  history.push(JSON.stringify({state, pendingSub}));
+  history.push(JSON.stringify({state}));
   if(history.length>40) history.shift();
 }
 function undo(){
   if(!history.length) return;
-  const prev = JSON.parse(history.pop());
-  state = prev.state; pendingSub = prev.pendingSub;
+  state = JSON.parse(history.pop()).state;
   renderGame();
 }
 function periodKey(){ return Math.min(state.quarter, 4); }   // OT continues the 4th-quarter count
@@ -440,80 +457,123 @@ function addFoul(team, idx){
   if(p.fouls===5) toast(`#${p.num} has fouled out`);
   renderGame();
 }
-function toggleSub(team, benchIdx){
-  const p = state[team].players[benchIdx];
-  if(p.fouls>=5){ toast(`#${p.num} has fouled out`); return; }
-  if(pendingSub && pendingSub.team===team && pendingSub.benchIdx===benchIdx) pendingSub = null;
-  else pendingSub = {team, benchIdx};
-  renderGame();
-}
-function completeSub(team, courtIdx){
-  if(!pendingSub || pendingSub.team!==team) return;
+// Substitutions: put anyone IN right away; send people OFF as you sort it out. The count chip shows when it isn't 5.
+function putIn(team, idx){
+  const p = state[team].players[idx];
+  if(isOut(p)){ toast(`#${p.num} is out of the game`); return; }
   snapshot();
-  state[team].players[courtIdx].onCourt = false;
-  state[team].players[pendingSub.benchIdx].onCourt = true;
-  pendingSub = null;
+  p.onCourt = true;
   renderGame();
 }
-function setQuarter(q){ snapshot(); state.quarter = q; pendingSub = null; renderGame(); }
-function addOT(){ snapshot(); state.maxQuarter += 1; state.quarter = state.maxQuarter; pendingSub = null; renderGame(); }
+function putOff(team, idx){
+  snapshot();
+  state[team].players[idx].onCourt = false;
+  renderGame();
+}
+function setQuarter(q){ snapshot(); state.quarter = q; renderGame(); }
+function addOT(){ snapshot(); state.maxQuarter += 1; state.quarter = state.maxQuarter; renderGame(); }
 function confirmNewGame(){
   if(!confirm('Start a new game? Current fouls will be cleared.')) return;
-  state = null; history = []; pendingSub = null;
+  state = null; history = [];
   persistGame();
   $('game').style.display = 'none';
   $('setup').style.display = 'block';
   renderSetup('home'); renderSetup('away');
 }
 
-/* ---------------- NEW 5 ---------------- */
-function openNew5(team){
-  pendingSub = null;
-  n5 = {team, sel: []};
-  renderGame();
-  renderNew5();
-}
-function n5Need(){
-  const eligible = state[n5.team].players.filter(p=>p.fouls<5).length;
-  return Math.min(5, eligible);
-}
-function n5Toggle(i){
-  const k = n5.sel.indexOf(i);
-  if(k>=0) n5.sel.splice(k,1);
-  else {
-    if(n5.sel.length >= n5Need()){ toast(`Only ${n5Need()} can be on the court`); return; }
-    n5.sel.push(i);
-  }
-  renderNew5();
-}
-function renderNew5(){
-  const team = n5.team;
+/* ---------------- TECHNICAL FOULS ---------------- */
+// NFHS: a player technical counts as a personal foul (toward the 5) and a team foul; a coach/bench or
+// team technical counts as a team foul only; a 2nd technical on the same player/coach is an ejection.
+function openTech(team){
+  const t = state[team];
   const name = team==='home' ? state.homeName : state.awayName;
-  const need = n5Need();
-  const tiles = state[team].players.map((p,i)=>({p,i})).sort((a,b)=>byNum(a.p,b.p)).map(({p,i})=>{
-    const out = p.fouls>=5, sel = n5.sel.includes(i);
-    return `<button class="n5tile ${team} ${sel?'sel':''} ${out?'dis':''}" ${out?'disabled':`onclick="n5Toggle(${i})"`}>
-      ${p.onCourt ? '<span class="ton">ON</span>' : ''}
+  const ct = t.coachTechs||0;
+  const tiles = t.players.map((p,i)=>({p,i})).sort((a,b)=>byNum(a.p,b.p)).map(({p,i})=>`
+    <button class="tile" onclick="applyTech('${team}',${i})">
+      ${(p.techs||0)>0 ? `<span class="tt">${p.techs}T</span>` : ''}
       ${p.fouls>0 ? `<span class="tf">${p.fouls}F</span>` : ''}
       <span class="tn">${esc(p.num)}</span><span class="tnm">${esc(p.name)}</span>
-    </button>`;
-  }).join('');
+    </button>`).join('');
   showModal(`
     <div class="mbox wide">
-      <div class="mtitle"><span>New five — ${esc(name)}</span><span class="cnt">${n5.sel.length} / ${need}</span></div>
-      <div class="n5grid">${tiles}</div>
+      <div class="mtitle"><span>Technical foul — ${esc(name)}</span></div>
+      <div class="tilegrid">
+        <button class="tile special" onclick="applyTech('${team}','coach')">
+          ${ct>0 ? `<span class="tt">${ct}T</span>` : ''}
+          <span class="tn">COACH</span><span class="tnm">Coach / bench</span>
+        </button>
+        <button class="tile special" onclick="applyTech('${team}','team')">
+          <span class="tn">TEAM</span><span class="tnm">Team technical (no player)</span>
+        </button>
+        ${tiles}
+      </div>
+      <div class="mactions"><button onclick="closeModal()">Cancel</button></div>
+    </div>`);
+}
+function applyTech(team, who){
+  snapshot();
+  const t = state[team];
+  t.fouls[periodKey()] += 1;
+  let msg;
+  if(who==='coach'){
+    t.coachTechs = (t.coachTechs||0) + 1;
+    msg = `Technical on coach/bench (${t.coachTechs})` + (t.coachTechs>=2 ? ' — ejected' : '');
+  } else if(who==='team'){
+    msg = 'Team technical';
+  } else {
+    const p = t.players[who];
+    p.fouls += 1; p.techs = (p.techs||0) + 1;
+    msg = `Technical on #${p.num} (${p.techs})` + (p.techs>=2 ? ' — ejected' : (p.fouls>=5 ? ' — fouled out' : ''));
+  }
+  closeModal();
+  renderGame();
+  toast(msg);
+}
+
+/* ---------------- EDIT ROSTERS IN GAME ---------------- */
+function openRosterEditor(){
+  const col = team => {
+    const name = team==='home' ? state.homeName : state.awayName;
+    const rows = state[team].players.map((p,i)=>({p,i})).sort((a,b)=>byNum(a.p,b.p)).map(({p,i})=>`
+      <div class="erow" onclick="gForm('${team}',${i})">
+        <span class="en">${esc(p.num)}</span><span class="enm">${esc(p.name)}</span>
+        ${p.onCourt ? '<span class="eon">ON</span>' : ''}<span class="eib">✎</span>
+      </div>`).join('');
+    return `<div class="ecol ${team}"><h3>${esc(name)}</h3><div class="elist">${rows}</div>
+      <button class="eadd" onclick="gForm('${team}',-1)">+ Add player</button></div>`;
+  };
+  showModal(`
+    <div class="mbox wide">
+      <div class="mtitle"><span>Edit rosters — tap a player to fix their number or name</span></div>
+      <div class="ecols">${col('away')}${col('home')}</div>
+      <div class="mactions"><button class="go" onclick="closeModal()">Done</button></div>
+    </div>`);
+}
+function gForm(team, idx){
+  const p = idx>=0 ? state[team].players[idx] : {num:'', name:''};
+  showModal(`
+    <div class="mbox">
+      <div class="mtitle"><span>${idx>=0 ? 'Edit player' : 'Add player'}</span></div>
+      <div class="mfield">
+        <input class="mnum" id="gNum" inputmode="numeric" maxlength="3" value="${esc(p.num)}" placeholder="#">
+        <input class="mname" id="gName" value="${esc(p.name)}" placeholder="Name">
+      </div>
       <div class="mactions">
-        <button onclick="closeModal()">Cancel</button>
-        <button class="go" ${n5.sel.length===need?'':'disabled'} onclick="confirmNew5()">Put them in</button>
+        <button onclick="openRosterEditor()">Cancel</button>
+        <button class="go" onclick="gSave('${team}',${idx})">Save</button>
       </div>
     </div>`);
 }
-function confirmNew5(){
-  if(!n5 || n5.sel.length!==n5Need()) return;
+function gSave(team, idx){
+  const num = $('gNum').value.trim().replace(/^#/,'');
+  const name = $('gName').value.trim();
+  if(!/^\d{1,3}$/.test(num)){ toast('Enter a jersey number'); return; }
+  if(state[team].players.some((x,k)=>k!==idx && x.num===num)){ toast('That number is already on the roster'); return; }
   snapshot();
-  state[n5.team].players.forEach((p,i)=>{ p.onCourt = n5.sel.includes(i); });
-  closeModal();
+  if(idx>=0){ const p = state[team].players[idx]; p.num = num; p.name = name; }
+  else state[team].players.push({num, name, fouls:0, techs:0, onCourt:false});
   renderGame();
+  openRosterEditor();
 }
 
 /* ---------------- RENDER ---------------- */
@@ -527,8 +587,9 @@ function renderGame(){
   }
   $('qtabs').innerHTML = tabs;
 
-  const maxBench = Math.max(...['home','away'].map(t=>state[t].players.filter(p=>!p.onCourt).length));
-  document.querySelector('.court').style.setProperty('--benchrows', Math.max(1, Math.ceil(maxBench/2)));
+  // Reserve bench space from the roster size (not who's on the court) so the layout doesn't jump during subs
+  const maxRoster = Math.max(state.home.players.length, state.away.players.length);
+  document.querySelector('.court').style.setProperty('--benchrows', Math.max(1, Math.ceil((maxRoster-5)/2)));
   renderSide('home');
   renderSide('away');
   persistGame();
@@ -542,42 +603,46 @@ function renderSide(team){
   const all = t.players.map((p,i)=>({p,i}));
   const onCourt = all.filter(x=>x.p.onCourt).sort((a,b)=>byNum(a.p,b.p));
   const bench = all.filter(x=>!x.p.onCourt).sort((a,b)=>byNum(a.p,b.p));
-  const picking = pendingSub && pendingSub.team===team;
+  const n = onCourt.length;
+  const ct = t.coachTechs||0;
 
   $(team+'Side').innerHTML = `
     <div class="side-head">
       <div class="tname">${esc(team==='home'?state.homeName:state.awayName)}</div>
-      <button class="new5btn" onclick="openNew5('${team}')">NEW 5</button>
+      ${n!==5 ? `<span class="oncount ${n>5?'over':'under'}">${n} ON COURT</span>` : ''}
+      <button class="techbtn" onclick="openTech('${team}')">TECH</button>
+      ${ct>0 ? `<span class="coachpill ${ct>=2?'ej':''}">COACH T${ct}${ct>=2?' · OUT':''}</span>` : ''}
       <div class="foulmeter">
         <span>Team fouls · ${inOT?'OT':'Q'+state.quarter}</span>
         <span class="fnum ${fcls}">${tf}</span>
-        ${tf>=5 ? '<span class="bonuspill">OPP IN BONUS</span>' : ''}
+        ${tf>=5 ? '<span class="bonuspill">BONUS</span>' : ''}
       </div>
     </div>
-    <div class="oncourt">
+    <div class="oncourt" data-n="${Math.min(n,10)}">
       ${onCourt.map(({p,i})=>{
-        const fc = p.fouls>=5 ? 'out' : (p.fouls===4 ? 'warn' : '');
+        const out = isOut(p);
+        const fc = out ? 'out' : (p.fouls===4 ? 'warn' : '');
         return `
-        <div class="crow ${p.fouls>=5?'fouled-out':''}">
+        <div class="crow ${out?'fouled-out':''}">
           <div class="cnum">${esc(p.num)}</div>
-          <div class="cname">${esc(p.name)}</div>
+          <div class="cname">${esc(p.name)}${(p.techs||0)>0 ? `<span class="tbadge">T${p.techs}</span>` : ''}</div>
           <div class="cfouls ${fc}"><small>FOULS</small><b>${p.fouls}</b></div>
           <button class="foulbtn" onclick="addFoul('${team}',${i})">FOUL</button>
-          ${picking ? `<div class="subover" onclick="completeSub('${team}',${i})">TAP TO SUB OUT</div>` : ''}
+          <button class="offbtn" onclick="putOff('${team}',${i})">OFF</button>
         </div>`;
       }).join('')}
     </div>
-    <div class="bench-label">Bench ${picking?'— now tap who comes out above':'— tap Sub, then tap who comes out'}</div>
+    <div class="bench-label">Bench — tap IN to put a player on the court</div>
     <div class="bench">
       ${bench.map(({p,i})=>{
-        const picked = picking && pendingSub.benchIdx===i;
-        const out = p.fouls>=5;
+        const out = isOut(p);
         return `
-        <div class="bcell ${out?'foulout':''} ${picked?'picked':''}">
+        <div class="bcell ${out?'foulout':''}">
           <div class="bnum">${esc(p.num)}</div>
           <div class="bname">${esc(p.name)}</div>
+          ${(p.techs||0)>0 ? `<div class="bfoul out">T${p.techs}</div>` : ''}
           ${p.fouls>0 ? `<div class="bfoul ${out?'out':''}">${p.fouls}F</div>` : ''}
-          <button class="subbtn" onclick="toggleSub('${team}',${i})">${picked?'Cancel':(out?'OUT':'Sub')}</button>
+          <button class="subbtn" onclick="putIn('${team}',${i})">${out?'DQ':'IN'}</button>
         </div>`;
       }).join('')}
     </div>`;
